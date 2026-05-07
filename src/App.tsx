@@ -13,6 +13,17 @@ import { motion, AnimatePresence } from 'motion/react';
 import Navbar from './components/Navbar';
 import Dashboard from './components/Dashboard';
 import TypingTest from './components/TypingTest';
+import MemoryMatch from './components/games/MemoryMatch';
+import MathQuiz from './components/games/MathQuiz';
+import WordScramble from './components/games/WordScramble';
+import ReactionTest from './components/games/ReactionTest';
+import FastClicker from './components/games/FastClicker';
+import ColorMatch from './components/games/ColorMatch';
+import SequenceMemory from './components/games/SequenceMemory';
+import BubblePop from './components/games/BubblePop';
+import WhackAMole from './components/games/WhackAMole';
+import TicTacToe from './components/games/TicTacToe';
+import ShapeMaster from './components/games/ShapeMaster';
 import { Trophy, Star, ChevronLeft } from 'lucide-react';
 
 export default function App() {
@@ -44,6 +55,84 @@ export default function App() {
               Bosh sahifa
             </button>
             <TypingTest />
+          </div>
+        );
+      case 'memory-match':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <MemoryMatch />
+          </div>
+        );
+      case 'math-quiz':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <MathQuiz />
+          </div>
+        );
+      case 'word-scramble':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <WordScramble />
+          </div>
+        );
+      case 'reaction-test':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <ReactionTest />
+          </div>
+        );
+      case 'fast-clicker':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <FastClicker />
+          </div>
+        );
+      case 'color-match':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <ColorMatch />
+          </div>
+        );
+      case 'bubble-pop':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <BubblePop />
+          </div>
+        );
+      case 'whack-a-mole':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <WhackAMole />
+          </div>
+        );
+      case 'tic-tac-toe':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <TicTacToe />
+          </div>
+        );
+      case 'shape-master':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <ShapeMaster />
+          </div>
+        );
+      case 'keyboard-hero':
+      case 'sim-sim':
+        return (
+          <div className="py-8">
+            <button onClick={() => setActivePage('home')} className="back-btn"><ChevronLeft size={20} /> Orqaga</button>
+            <SequenceMemory />
           </div>
         );
       case 'leaderboard':

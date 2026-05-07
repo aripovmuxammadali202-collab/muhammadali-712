@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Gamepad2, Keyboard, Trophy, Star, Lightbulb, Puzzle } from 'lucide-react';
+import { Gamepad2, Keyboard, Trophy, Star, Lightbulb, Puzzle, Zap, Target, Palette } from 'lucide-react';
 
 interface Game {
   id: string;
@@ -14,47 +14,101 @@ interface Game {
 const GAMES: Game[] = [
   {
     id: 'monkeytype',
-    title: 'Tez Yozish (Monkeytype)',
+    title: 'Tez Yozish',
     description: '15s, 30s va 60s rejimlari bilan tezligingizni tekshiring!',
     icon: <Keyboard className="text-white" size={32} />,
     color: 'bg-primary',
     category: 'Speed'
   },
   {
-    id: 'word-scramble',
-    title: 'So\'z Topishmoq',
-    description: 'Harflarni tartibga soling va so\'zlarni toping!',
+    id: 'memory-match',
+    title: 'Xotira Mashqi',
+    description: 'Emoji kartalarini juftligini toping va xotirangizni charxlang!',
     icon: <Puzzle className="text-white" size={32} />,
     color: 'bg-secondary',
+    category: 'Memory'
+  },
+  {
+    id: 'math-quiz',
+    title: 'Matematika Uztozi',
+    description: 'Qiziqarli misollarni tezda yeching va ball to\'plang!',
+    icon: <Lightbulb className="text-white" size={32} />,
+    color: 'bg-blue-500',
     category: 'Learning'
   },
   {
-    id: 'keyboard-invaders',
-    title: 'Klaviatura Bosqinchilari',
-    description: 'So\'zlarni yozib dushmanlarni yo\'q qiling!',
+    id: 'word-scramble',
+    title: 'So\'z Topishmoq',
+    description: 'Harflarni tartibga soling va yashiringan so\'zni toping!',
     icon: <Gamepad2 className="text-white" size={32} />,
     color: 'bg-yellow-500',
+    category: 'Logic'
+  },
+  {
+    id: 'reaction-test',
+    title: 'Reaksiya Tezligi',
+    description: 'Rangi o\'zgarganda tezda bosing. Reaksiyangiz qanchalik tez?',
+    icon: <Zap className="text-white" size={32} />,
+    color: 'bg-purple-500',
+    category: 'Reflex'
+  },
+  {
+    id: 'fast-clicker',
+    title: 'Merganlik Sinovi',
+    description: 'Harakatlanayotgan targetlarni tezda bosing!',
+    icon: <Target className="text-white" size={32} />,
+    color: 'bg-red-500',
     category: 'Action'
   },
   {
-    id: 'logic-puzzles',
-    title: 'Mantiqiy Boshqotirma',
-    description: 'Aql charxi uchun turli xil o\'yinlar!',
-    icon: <Lightbulb className="text-white" size={32} />,
-    color: 'bg-purple-500',
-    category: 'Logic'
+    id: 'color-match',
+    title: 'Ranglar Sirlari',
+    description: 'So\'zga emas, so\'zning rangiga qarang. Diqqatni jamlang!',
+    icon: <Palette className="text-white" size={32} />,
+    color: 'bg-pink-500',
+    category: 'Focus'
+  },
+  {
+    id: 'bubble-pop',
+    title: 'Pufakchalarni Yorish',
+    description: 'Pufakchalar qochib ketmasidan ularni yoring va ball to\'plang!',
+    icon: <Star className="text-white" size={32} />,
+    color: 'bg-blue-400',
+    category: 'Action'
+  },
+  {
+    id: 'whack-a-mole',
+    title: 'Krotni Ur!',
+    description: 'Teshikdan chiqqan krotni tezda bosing. Reaksiyangizni sinang!',
+    icon: <Gamepad2 className="text-white" size={32} />,
+    color: 'bg-amber-700',
+    category: 'Reflex'
+  },
+  {
+    id: 'tic-tac-toe',
+    title: 'X-O O\'yini',
+    description: 'Kompyuterga qarshi o\'ynang va uni mag\'lub eting!',
+    icon: <Star className="text-white" size={32} />,
+    color: 'bg-indigo-500',
+    category: 'Strategy'
+  },
+  {
+    id: 'shape-master',
+    title: 'Meva Topish',
+    description: 'Tepadagi mevani pastdagilar orasidan tezda toping!',
+    icon: <Star className="text-white" size={32} />,
+    color: 'bg-emerald-500',
+    category: 'Focus'
+  },
+  {
+    id: 'sim-sim',
+    title: 'Sim-Sim Aytdi',
+    description: 'Ketma-ketlikni eslab qoling va xotirangizni sinang!',
+    icon: <Star className="text-white" size={32} />,
+    color: 'bg-orange-500',
+    category: 'Memory'
   }
 ];
-
-// Faking more games to reach the "100 games" feel
-const MORE_GAMES = Array.from({ length: 12 }).map((_, i) => ({
-  id: `game-${i}`,
-  title: `Qiziqarli O'yin #${i + 5}`,
-  description: 'Bolalar uchun qiziqarli va foydali o\'yin!',
-  icon: <Star className="text-white" size={24} />,
-  color: ['bg-pink-400', 'bg-blue-400', 'bg-green-400', 'bg-orange-400'][i % 4],
-  category: 'Mini'
-}));
 
 export default function Dashboard({ onSelectGame }: { onSelectGame: (id: string) => void }) {
   return (
@@ -93,7 +147,7 @@ export default function Dashboard({ onSelectGame }: { onSelectGame: (id: string)
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {[...GAMES, ...MORE_GAMES].map((game, idx) => (
+        {GAMES.map((game, idx) => (
           <motion.div
             key={game.id}
             initial={{ opacity: 0, y: 20 }}
